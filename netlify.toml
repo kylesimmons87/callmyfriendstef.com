@@ -38,95 +38,119 @@
   from = "/about"
   to = "/about.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/arizona-mortgage-broker"
   to = "/arizona-mortgage-broker.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/bank-statement-loans"
   to = "/bank-statement-loans.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/conventional-loans"
   to = "/conventional-loans.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/dscr-loans"
   to = "/dscr-loans.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/faq"
   to = "/faq.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/fha-loans"
   to = "/fha-loans.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/first-time-homebuyer-guide"
   to = "/first-time-homebuyer-guide.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/get-a-quote"
   to = "/get-a-quote.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/idaho-mortgage-broker"
   to = "/idaho-mortgage-broker.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/itin-loans"
   to = "/itin-loans.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/jumbo-loans"
   to = "/jumbo-loans.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/kennewick-mortgage-broker"
   to = "/kennewick-mortgage-broker.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/legal"
   to = "/legal.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/loan-options"
   to = "/loan-options.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/mortgage-calculator"
   to = "/mortgage-calculator.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/portland-mortgage-broker"
   to = "/portland-mortgage-broker.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/privacy"
   to = "/privacy.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/refinance"
   to = "/refinance.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/texas-mortgage-broker"
   to = "/texas-mortgage-broker.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/thanks"
   to = "/thanks.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/usda-loans"
   to = "/usda-loans.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/va-loans"
   to = "/va-loans.html"
   status = 301
+  force = true
 [[redirects]]
   from = "/wyoming-mortgage-broker"
   to = "/wyoming-mortgage-broker.html"
   status = 301
+  force = true

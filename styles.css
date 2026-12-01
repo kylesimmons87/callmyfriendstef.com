@@ -316,7 +316,7 @@ footer.site a:hover{color:var(--accent);text-decoration:underline}
   .cards,.steps{grid-template-columns:1fr 1fr}
   .foot-grid{grid-template-columns:1fr 1fr}
 }
-@media (max-width:640px){
+@media (max-width:820px){
   nav.main{
     position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
     display:none;padding:1rem 0;box-shadow:var(--shadow);
@@ -327,9 +327,15 @@ footer.site a:hover{color:var(--accent);text-decoration:underline}
   nav.main a{display:block;padding:.6rem 0}
   .menu-toggle{display:block}
   header.site .wrap{position:relative}
+  .nav-cta .btn.ghost{display:none}
+}
+@media (max-width:640px){
   .util .states{display:none}
   .cards,.steps,.foot-grid,.market-grid{grid-template-columns:1fr}
-  .nav-cta .btn.ghost{display:none}
+}
+@media (max-width:360px){
+  .brand .name{font-size:1.2rem}
+  .brand .sub{font-size:.68rem}
 }
 
 /* ---------- Accessibility ---------- */

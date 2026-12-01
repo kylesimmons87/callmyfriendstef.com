@@ -265,7 +265,7 @@
         <p class="foot-title">Get Started</p>
         <ul>
           <li><a href="sms:+15034817866">Text Me</a></li>
-          <li><a href="https://181106.my1003app.com/1607894/register?time=1760137949455" target="_blank" rel="noopener">Apply Online</a></li>
+          <li><a href="https://181106.my1003app.com/1607894/register" target="_blank" rel="noopener">Apply Online</a></li>
           <li><a href="https://calendly.com/steftalks" target="_blank" rel="noopener">Book a Call</a></li>
         </ul>
       </div>
@@ -367,7 +367,7 @@
       if(downMode==='dollar'){ curDollar=num('p-down'); curPct=price>0?curDollar/price*100:0; }
       else { curPct=num('p-down'); curDollar=price*curPct/100; }
       downMode=btn.dataset.mode;
-      document.querySelectorAll('#p-down-seg button').forEach(function(b){ b.classList.toggle('on',b===btn); });
+      document.querySelectorAll('#p-down-seg button').forEach(function(b){ b.classList.toggle('on',b===btn); b.setAttribute('aria-pressed', b===btn?'true':'false'); });
       document.getElementById('p-down-pre').textContent = downMode==='dollar' ? '$' : '';
       configureDownSlider();
       document.getElementById('p-down').value = (downMode==='dollar') ? Math.round(curDollar) : Math.round(curPct*10)/10;
@@ -379,7 +379,7 @@
   document.querySelectorAll('#p-term-btns button').forEach(function(btn){
     btn.addEventListener('click', function(){
       pTerm=parseFloat(btn.dataset.term);
-      document.querySelectorAll('#p-term-btns button').forEach(function(b){ b.classList.toggle('on',b===btn); });
+      document.querySelectorAll('#p-term-btns button').forEach(function(b){ b.classList.toggle('on',b===btn); b.setAttribute('aria-pressed', b===btn?'true':'false'); });
       calcPayment();
     });
   });
@@ -456,6 +456,31 @@
 
   configureDownSlider();
   calcPayment(); calcAfford(); calcExtra();
+
+  // initial pressed state for toggle buttons (assistive tech)
+  document.querySelectorAll('#p-down-seg button, #p-term-btns button').forEach(function(b){
+    b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false');
+  });
+
+  // deep links: ?tab=afford|extra opens that tab; ?loan=va applies VA assumptions
+  try {
+    var q = new URLSearchParams(location.search);
+    var tb = q.get('tab');
+    if (tb === 'afford' || tb === 'extra') {
+      var el = document.querySelector('.calc-tab[data-tab="' + tb + '"]');
+      if (el) selectTab(el);
+    }
+    if (q.get('loan') === 'va') {
+      document.getElementById('p-pmi').value = '0';
+      var vn = document.createElement('p');
+      vn.className = 'form-note';
+      vn.style.textAlign = 'left';
+      vn.innerHTML = '<strong>VA mode:</strong> monthly mortgage insurance is set to $0 — VA loans don&#39;t charge monthly MI. Most VA borrowers instead pay a one-time funding fee, usually financed into the loan (veterans receiving VA disability compensation are generally exempt); it isn&#39;t included in this estimate.';
+      var pane = document.getElementById('calc-payment');
+      pane.insertBefore(vn, pane.children[2] || null);
+      calcPayment();
+    }
+  } catch (e) {}
 
   // one-time engagement event, no financial values sent
   var _cu=false;

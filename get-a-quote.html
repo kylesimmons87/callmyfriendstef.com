@@ -111,6 +111,7 @@
     <form class="cg" name="rate-quote" method="POST" netlify data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html?from=rate-quote" style="position:relative">
       <input type="hidden" name="form-name" value="rate-quote">
       <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field"></label></p>
+      <p class="form-note" style="text-align:left;margin:.2rem 0 .6rem"><strong>Only your name and email are required.</strong> Everything else is optional — it just helps Stef prep a sharper quote.</p>
 
       <div class="row2">
         <div><label for="rq-name">Name</label><input id="rq-name" name="name" maxlength="100" type="text" autocomplete="name" required></div>
@@ -123,6 +124,7 @@
         <div>
           <label for="rq-purpose">Loan purpose</label>
           <select id="rq-purpose" name="loan_purpose">
+            <option value="">Please choose…</option>
             <option>Buying a home</option>
             <option>Refinancing</option>
             <option>Cash-out refinance</option>
@@ -144,6 +146,7 @@
         <div>
           <label for="rq-credit">Estimated credit score</label>
           <select id="rq-credit" name="credit_range">
+            <option value="">Please choose…</option>
             <option>760+</option>
             <option>720–759</option>
             <option>680–719</option>
@@ -155,6 +158,7 @@
         <div>
           <label for="rq-time">Timeframe</label>
           <select id="rq-time" name="timeframe">
+            <option value="">Please choose…</option>
             <option>As soon as possible</option>
             <option>1–3 months</option>
             <option>3–6 months</option>
@@ -192,6 +196,7 @@
       <label for="be-email">Email</label>
       <input id="be-email" name="email" maxlength="254" type="email" autocomplete="email" required>
 
+      <p class="form-note" style="text-align:left;margin:.2rem 0 .6rem">Your Loan Estimate is usually <strong>3 pages</strong> — the best upload is one combined PDF. Your phone can scan all pages into a single PDF (iPhone: Notes → camera icon → Scan Documents · Android: Google Drive → + → Scan). Or send a clear photo of page 1 and mention the rest in the message below.</p>
       <label for="be-file">Your Loan Estimate (PDF or photo)</label>
       <input id="be-file" name="loan-estimate" type="file" accept=".pdf,.jpg,.jpeg,.png" required>
       <p class="field-hint">Accepted: PDF, JPG, or PNG, up to ~8 MB. A photo of the printed pages works fine too.</p>
@@ -249,7 +254,7 @@
         <p class="foot-title">Get Started</p>
         <ul>
           <li><a href="get-a-quote.html">Get a Rate Quote</a></li>
-          <li><a href="https://181106.my1003app.com/1607894/register?time=1760137949455" target="_blank" rel="noopener">Apply Online</a></li>
+          <li><a href="https://181106.my1003app.com/1607894/register" target="_blank" rel="noopener">Apply Online</a></li>
           <li><a href="https://calendly.com/steftalks" target="_blank" rel="noopener">Book a Call</a></li>
         </ul>
       </div>
