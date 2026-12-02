@@ -17,7 +17,7 @@
 
   function calc(){
     var bal=num('r-bal'), curRate=num('r-cur-rate'), left=num('r-left'),
-        newRate=num('r-new-rate'), cost=num('r-cost');
+        newRate=num('r-new-rate');
     var cur=pmt(bal,curRate,left), neu=pmt(bal,newRate,newTerm), diff=cur-neu;
 
     $('r-new').textContent=usd(neu);
@@ -28,14 +28,6 @@
     else if(Math.abs(diff)<1){ change.textContent='About the same'; }
     else if(diff>0){ change.textContent='You’d save '+usd(diff)+'/mo'; }
     else { change.textContent=usd(-diff)+'/mo more'; }
-
-    var be=$('r-breakeven');
-    if(!cur||!neu||diff<1){ be.textContent='—'; }
-    else if(!cost){ be.textContent='Right away'; }
-    else {
-      var m=Math.ceil(cost/diff);
-      be.textContent=m+' month'+(m===1?'':'s')+(m>=12?' (~'+(Math.round(m/12*10)/10)+' yrs)':'');
-    }
 
     var curInt=cur*Math.round(left*12)-bal, newInt=neu*Math.round(newTerm*12)-bal;
     $('r-int').textContent=(cur&&neu)?usd(curInt)+' → '+usd(newInt):'—';

@@ -219,7 +219,6 @@
         <div><label for="r-cur-rate">Current interest rate (%)</label><input id="r-cur-rate" type="number" inputmode="decimal" min="0" step="0.125" value="7.25"></div>
         <div><label for="r-left">Years left on current loan</label><input id="r-left" type="number" inputmode="decimal" min="0" max="40" step="1" value="27"></div>
         <div><label for="r-new-rate">New interest rate to compare (%)</label><input id="r-new-rate" type="number" inputmode="decimal" min="0" step="0.125" value="6.25"></div>
-        <div><label for="r-cost">Estimated closing costs ($)</label><input id="r-cost" type="number" inputmode="decimal" min="0" step="500" value="6000"></div>
         <div><span style="display:block;font-size:.9rem;font-weight:600;margin-bottom:.3rem" id="r-term-lbl">New loan term</span>
           <span class="term-btns" id="r-term-btns" role="group" aria-labelledby="r-term-lbl">
             <button type="button" data-term="15" aria-pressed="false">15 yr</button>
@@ -233,10 +232,9 @@
         <div class="big" id="r-new">$0</div>
         <div class="row"><span>Current monthly payment</span><span id="r-cur">$0</span></div>
         <div class="row"><span>Monthly change</span><span id="r-diff">—</span></div>
-        <div class="row"><span>Closing costs paid back in</span><span id="r-breakeven">—</span></div>
         <div class="row"><span>Interest left to pay (now → new)</span><span id="r-int">—</span></div>
       </div>
-      <p class="disclaimer">Example values shown — this is not a rate quote. Payments are principal &amp; interest only (taxes, insurance, and mortgage insurance aren't included) and assume a fixed rate with closing costs paid separately. Restarting a longer term can lower your payment but raise the total interest you pay. Actual rates and terms depend on a full review of your credit, income, and property; this is not a loan approval or commitment to lend.</p>
+      <p class="disclaimer">Example values shown — this is not a rate quote. Payments are principal &amp; interest only (taxes, insurance, and mortgage insurance aren't included) and assume a fixed rate. Refinancing has closing costs, which aren't included here. Restarting a longer term can lower your payment but raise the total interest you pay. Actual rates and terms depend on a full review of your credit, income, and property; this is not a loan approval or commitment to lend.</p>
       <div class="btn-row" style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem">
         <a class="btn solid small" href="get-a-quote.html">Get my real rate</a>
         <a class="btn ghost small" href="sms:+15034817866">💬 Text Me</a>
@@ -509,6 +507,6 @@
   else if(h.indexOf('calendly.com')>-1)gtag('event','appointment_click',{link_page:pg});
   else if(h.indexOf('my1003app.com')>-1)gtag('event','application_click',{link_page:pg});
 });})();</script>
-<script src="refi-calc.js?v=1" defer></script>
+<script src="refi-calc.js?v=2" defer></script>
 </body>
 </html>
