@@ -88,7 +88,7 @@
   <div class="wrap">
     <p class="eyebrow">Free Tools · No Sign-Up</p>
     <h1>Mortgage calculators</h1>
-    <p class="lead">Play with the numbers before you talk to anyone. Estimate a monthly payment, see how much home you could afford, find out what a little extra each month could save you, or see what a refinance would do to your payment. When you're ready for real numbers, just text me.</p>
+    <p class="lead">Play with the numbers before you talk to anyone. Estimate a monthly payment, see how much home you could afford, find out how much time extra payments could take off your mortgage, or see what a refinance would do to your payment. When you're ready for real numbers, just text me.</p>
     <div class="calc-tabs" role="tablist">
       <button class="calc-tab on" data-tab="payment" role="tab" id="tab-payment" aria-controls="calc-payment" aria-selected="true" tabindex="0">Monthly Payment</button>
       <button class="calc-tab" data-tab="afford" role="tab" id="tab-afford" aria-controls="calc-afford" aria-selected="false" tabindex="-1">Affordability</button>
@@ -192,22 +192,35 @@
 
     <!-- EXTRA PAYMENT -->
     <div class="calc" id="calc-extra" role="tabpanel" aria-labelledby="tab-extra" hidden>
-      <h2>What could extra payments save you?</h2>
-      <p style="color:var(--muted);font-size:.95rem">See how paying a little more each month shortens your loan and cuts interest.</p>
+      <h2>How much time could extra payments take off?</h2>
+      <p style="color:var(--muted);font-size:.95rem">Add a little extra each month — or one bigger payment each year — and see how much sooner your mortgage is paid off.</p>
       <div class="fields">
-        <div><label for="e-loan">Loan amount ($)</label><input id="e-loan" type="number" value="320000"></div>
-        <div><label for="e-rate">Interest rate (%)</label><input id="e-rate" type="number" step="0.01" value="6.5"></div>
-        <div><label for="e-term">Loan term (years)</label><input id="e-term" type="number" value="30"></div>
-        <div><label for="e-extra">Extra per month ($)</label><input id="e-extra" type="number" value="200"></div>
+        <div><label for="e-loan">Loan amount ($)</label><input id="e-loan" type="number" inputmode="decimal" min="0" value="320000"></div>
+        <div><label for="e-rate">Interest rate (%)</label><input id="e-rate" type="number" inputmode="decimal" min="0" step="0.125" value="6.5"></div>
+        <div><span style="display:block;font-size:.9rem;font-weight:600;margin-bottom:.3rem" id="e-term-lbl">Length of loan</span>
+          <span class="term-btns" id="e-term-btns" role="group" aria-labelledby="e-term-lbl">
+            <button type="button" data-term="10" aria-pressed="false">10 yr</button>
+            <button type="button" data-term="15" aria-pressed="false">15 yr</button>
+            <button type="button" data-term="20" aria-pressed="false">20 yr</button>
+            <button type="button" data-term="30" aria-pressed="true" class="on">30 yr</button>
+          </span>
+        </div>
+        <div><div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.3rem"><label for="e-extra" style="margin:0">Extra payment ($)</label>
+            <span class="seg" id="e-freq-seg" role="group" aria-label="How often you pay extra">
+              <button type="button" data-freq="month" class="on" aria-pressed="true">Monthly</button>
+              <button type="button" data-freq="year" aria-pressed="false">Yearly</button>
+            </span></div>
+          <input id="e-extra" type="number" inputmode="decimal" min="0" step="50" value="200"></div>
       </div>
-      <div class="result">
-        <div class="label">Total interest saved</div>
-        <div class="big" id="e-saved">$0</div>
-        <div class="row"><span>Time cut off your loan</span><span id="e-time">0</span></div>
+      <div class="result" aria-live="polite">
+        <div class="label">Time taken off your mortgage</div>
+        <div class="big" id="e-time">—</div>
+        <div class="row"><span>Paid off in</span><span id="e-payoff">—</span></div>
+        <div class="row"><span>Interest saved</span><span id="e-saved">$0</span></div>
         <div class="row"><span>Normal monthly payment</span><span id="e-base">$0</span></div>
-        <div class="row"><span>New payment with extra</span><span id="e-new">$0</span></div>
+        <div class="row"><span id="e-new-lbl">Monthly payment with extra</span><span id="e-new">$0</span></div>
       </div>
-      <p class="disclaimer">Estimate for educational purposes only; assumes a fixed rate and consistent extra payments. Confirm there is no prepayment penalty on your loan.</p>
+      <p class="disclaimer">Estimate for educational purposes only. Assumes a fixed-rate loan starting today, with extra payments made every month (or once a year, on each loan anniversary) and applied straight to principal. Ask your servicer to apply extra payments to principal, and confirm your loan has no prepayment penalty.</p>
     </div>
 
     <!-- REFINANCE -->
@@ -436,33 +449,55 @@
     document.getElementById('a-price').textContent=usd(price);
   }
 
-  function calcExtra(){
-    var loan=num('e-loan'), rate=num('e-rate'), term=num('e-term'), extra=num('e-extra');
-    var r=rate/100/12, n=Math.round(term*12);
-    var base=pmt(loan,rate,term);
-    document.getElementById('e-base').textContent=usd(base);
-    document.getElementById('e-new').textContent=usd(base+extra);
-    var baseInterest=base*n-loan;
-    // simulate with extra
-    var bal=loan, months=0, interestPaid=0, pay=base+extra, guard=0;
-    if(r===0){ months=Math.ceil(loan/pay); interestPaid=0; }
-    else{
-      while(bal>0 && guard<1000){
-        var interest=bal*r;
-        var principal=pay-interest;
-        if(principal<=0){ months=Infinity; break; }
-        bal-=principal; interestPaid+=interest; months++; guard++;
-        if(bal<0){ interestPaid+=bal*0; }
-      }
-    }
-    var saved=baseInterest-interestPaid;
-    var monthsSaved=n-months;
-    document.getElementById('e-saved').textContent=usd(saved>0?saved:0);
-    if(isFinite(monthsSaved) && monthsSaved>0){
-      var yrs=Math.floor(monthsSaved/12), mos=monthsSaved%12;
-      document.getElementById('e-time').textContent=(yrs?yrs+' yr ':'')+(mos?mos+' mo':'')||'—';
-    } else { document.getElementById('e-time').textContent='—'; }
+  var eTerm=30, eFreq='month';
+  function fmtSpan(m){
+    var y=Math.floor(m/12), mo=m%12;
+    return (y?y+(y===1?' year':' years'):'')+(y&&mo?' ':'')+(mo?mo+(mo===1?' month':' months'):'');
   }
+  function calcExtra(){
+    var loan=num('e-loan'), rate=num('e-rate'), extra=Math.max(0,num('e-extra'));
+    var r=rate/100/12, n=Math.round(eTerm*12);
+    var base=pmt(loan,rate,eTerm);
+    document.getElementById('e-base').textContent=usd(base);
+    document.getElementById('e-new-lbl').textContent = eFreq==='month' ? 'Monthly payment with extra' : 'Extra paid once a year';
+    document.getElementById('e-new').textContent = eFreq==='month' ? usd(base+extra) : usd(extra);
+    // month-by-month payoff with extra applied to principal
+    var bal=loan, months=0, interestPaid=0;
+    while(bal>0.005 && months<n){
+      var interest=bal*r;
+      months++;
+      var add = eFreq==='month' ? extra : (months%12===0 ? extra : 0);
+      var principal=Math.min(bal, base-interest+add);
+      interestPaid+=interest; bal-=principal;
+    }
+    var saved=(base*n-loan)-interestPaid, cut=n-months;
+    var t=document.getElementById('e-time');
+    if(loan>0 && base>0 && cut>0){
+      t.textContent=fmtSpan(cut);
+      document.getElementById('e-payoff').textContent=fmtSpan(months)+' (instead of '+fmtSpan(n)+')';
+    } else {
+      t.textContent = (loan>0&&base>0&&extra>0) ? 'Less than a month' : '—';
+      document.getElementById('e-payoff').textContent = (loan>0&&base>0) ? fmtSpan(n) : '—';
+    }
+    document.getElementById('e-saved').textContent=usd(saved>0?saved:0);
+  }
+  document.querySelectorAll('#e-term-btns button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      eTerm=parseFloat(btn.dataset.term);
+      document.querySelectorAll('#e-term-btns button').forEach(function(b){ var on=b===btn; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
+      calcExtra();
+    });
+  });
+  document.querySelectorAll('#e-freq-seg button').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      e.preventDefault();
+      eFreq=btn.dataset.freq;
+      document.querySelectorAll('#e-freq-seg button').forEach(function(b){ var on=b===btn; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
+      var x=document.getElementById('e-extra');
+      x.value = eFreq==='year' ? Math.round(num('e-extra')*12) : Math.round(num('e-extra')/12);
+      calcExtra();
+    });
+  });
 
   document.querySelectorAll('#calc-afford input').forEach(function(i){ i.addEventListener('input', calcAfford); });
   document.querySelectorAll('#calc-extra input').forEach(function(i){ i.addEventListener('input', calcExtra); });
