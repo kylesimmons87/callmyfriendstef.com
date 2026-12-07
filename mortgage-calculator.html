@@ -486,7 +486,7 @@
 
   configureDownSlider();
   calcPayment(); calcAfford(); calcExtra();
-  // deep link: mortgage-calculator.html#refinance opens the Refinance tab
+  // deep link: mortgage-calculator.html#refinance (or ?tab=refi) opens the Refinance tab
   if(location.hash==='#refinance') selectTab(document.getElementById('tab-refi'));
 
   // initial pressed state for toggle buttons (assistive tech)
@@ -494,11 +494,11 @@
     b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false');
   });
 
-  // deep links: ?tab=afford|extra opens that tab; ?loan=va applies VA assumptions
+  // deep links: ?tab=afford|extra|refi opens that tab; ?loan=va applies VA assumptions
   try {
     var q = new URLSearchParams(location.search);
     var tb = q.get('tab');
-    if (tb === 'afford' || tb === 'extra') {
+    if (tb === 'afford' || tb === 'extra' || tb === 'refi') {
       var el = document.querySelector('.calc-tab[data-tab="' + tb + '"]');
       if (el) selectTab(el);
     }
