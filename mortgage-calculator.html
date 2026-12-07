@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 <meta property="og:title" content="Mortgage Calculators — Stef Simmons">
 <meta property="og:description" content="Estimate your monthly payment, what you can afford, and what extra payments could save you.">
 <meta property="og:type" content="website">
@@ -74,7 +74,15 @@
       <ul>
         <li><a href="/">Home</a></li>
         <li><a href="loan-options.html">Loan Options</a></li>
-        <li><a href="mortgage-calculator.html">Calculator</a></li>
+        <li class="has-sub">
+          <a href="mortgage-calculator.html">Calculators</a><button type="button" class="sub-toggle" aria-expanded="false" aria-controls="calc-menu" aria-label="Show calculators menu"><span aria-hidden="true">▾</span></button>
+          <ul class="sub" id="calc-menu">
+            <li><a href="mortgage-calculator.html">Monthly Payment</a></li>
+            <li><a href="mortgage-calculator.html?tab=afford">Affordability</a></li>
+            <li><a href="mortgage-calculator.html?tab=extra">Pay Off Early</a></li>
+            <li><a href="mortgage-calculator.html?tab=refi">Refinance</a></li>
+          </ul>
+        </li>
         <li><a href="faq.html">FAQ</a></li>
         <li class="nav-cta"><a class="btn solid small" href="sms:+15034817866">💬 Text Me</a></li>
       </ul>
@@ -449,58 +457,6 @@
     document.getElementById('a-price').textContent=usd(price);
   }
 
-  var eTerm=30, eFreq='month';
-  function fmtSpan(m){
-    var y=Math.floor(m/12), mo=m%12;
-    return (y?y+(y===1?' year':' years'):'')+(y&&mo?' ':'')+(mo?mo+(mo===1?' month':' months'):'');
-  }
-  function calcExtra(){
-    var loan=num('e-loan'), rate=num('e-rate'), extra=Math.max(0,num('e-extra'));
-    var r=rate/100/12, n=Math.round(eTerm*12);
-    var base=pmt(loan,rate,eTerm);
-    document.getElementById('e-base').textContent=usd(base);
-    document.getElementById('e-new-lbl').textContent = eFreq==='month' ? 'Monthly payment with extra' : 'Extra paid once a year';
-    document.getElementById('e-new').textContent = eFreq==='month' ? usd(base+extra) : usd(extra);
-    // month-by-month payoff with extra applied to principal
-    var bal=loan, months=0, interestPaid=0;
-    while(bal>0.005 && months<n){
-      var interest=bal*r;
-      months++;
-      var add = eFreq==='month' ? extra : (months%12===0 ? extra : 0);
-      var principal=Math.min(bal, base-interest+add);
-      interestPaid+=interest; bal-=principal;
-    }
-    var saved=(base*n-loan)-interestPaid, cut=n-months;
-    var t=document.getElementById('e-time');
-    if(loan>0 && base>0 && cut>0){
-      t.textContent=fmtSpan(cut);
-      document.getElementById('e-payoff').textContent=fmtSpan(months)+' (instead of '+fmtSpan(n)+')';
-    } else {
-      t.textContent = (loan>0&&base>0&&extra>0) ? 'Less than a month' : '—';
-      document.getElementById('e-payoff').textContent = (loan>0&&base>0) ? fmtSpan(n) : '—';
-    }
-    document.getElementById('e-saved').textContent=usd(saved>0?saved:0);
-  }
-  document.querySelectorAll('#e-term-btns button').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      eTerm=parseFloat(btn.dataset.term);
-      document.querySelectorAll('#e-term-btns button').forEach(function(b){ var on=b===btn; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
-      calcExtra();
-    });
-  });
-  document.querySelectorAll('#e-freq-seg button').forEach(function(btn){
-    btn.addEventListener('click',function(e){
-      e.preventDefault();
-      eFreq=btn.dataset.freq;
-      document.querySelectorAll('#e-freq-seg button').forEach(function(b){ var on=b===btn; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
-      var x=document.getElementById('e-extra');
-      x.value = eFreq==='year' ? Math.round(num('e-extra')*12) : Math.round(num('e-extra')/12);
-      calcExtra();
-    });
-  });
-
-  document.querySelectorAll('#calc-afford input').forEach(function(i){ i.addEventListener('input', calcAfford); });
-  document.querySelectorAll('#calc-extra input').forEach(function(i){ i.addEventListener('input', calcExtra); });
 
   // tabs — accessible: aria-selected, roving tabindex, arrow keys
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.calc-tab'));
@@ -520,7 +476,7 @@
   });
 
   configureDownSlider();
-  calcPayment(); calcAfford(); calcExtra();
+  calcPayment(); calcAfford();
   // deep link: mortgage-calculator.html#refinance (or ?tab=refi) opens the Refinance tab
   if(location.hash==='#refinance') selectTab(document.getElementById('tab-refi'));
 
@@ -568,5 +524,7 @@
   else if(h.indexOf('my1003app.com')>-1)gtag('event','application_click',{link_page:pg});
 });})();</script>
 <script src="refi-calc.js?v=2" defer></script>
+<script src="extra-calc.js?v=1" defer></script>
+<script src="nav.js?v=1" defer></script>
 </body>
 </html>

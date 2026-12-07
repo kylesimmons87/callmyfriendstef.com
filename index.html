@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 
 <!-- Open Graph -->
 <meta property="og:title" content="Stef Simmons — Mortgage Broker in Kennewick, WA · Licensed in 6 States">
@@ -139,7 +139,15 @@
       <ul>
         <li><a href="about.html">About</a></li>
         <li><a href="loan-options.html">Loan Options</a></li>
-        <li><a href="mortgage-calculator.html">Calculator</a></li>
+        <li class="has-sub">
+          <a href="mortgage-calculator.html">Calculators</a><button type="button" class="sub-toggle" aria-expanded="false" aria-controls="calc-menu" aria-label="Show calculators menu"><span aria-hidden="true">▾</span></button>
+          <ul class="sub" id="calc-menu">
+            <li><a href="mortgage-calculator.html">Monthly Payment</a></li>
+            <li><a href="mortgage-calculator.html?tab=afford">Affordability</a></li>
+            <li><a href="mortgage-calculator.html?tab=extra">Pay Off Early</a></li>
+            <li><a href="mortgage-calculator.html?tab=refi">Refinance</a></li>
+          </ul>
+        </li>
         <li><a href="faq.html">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
         <li class="nav-cta">
@@ -259,7 +267,7 @@
 <!-- ═══ REFINANCE CALCULATOR ═══ -->
 <section class="refi" id="refinance">
   <div class="wrap">
-    <p class="eyebrow" style="text-align:center">Already Own a Home?</p>
+    <p class="eyebrow" style="text-align:center">Homeowner Tools</p>
     <div class="calc" id="refi-calc" data-track="1">
       <h2>See what a new payment could be</h2>
       <p style="color:var(--muted);font-size:.95rem">Enter your current loan and a rate you'd like to compare. Your numbers stay on your device — nothing is sent anywhere.</p>
@@ -289,6 +297,42 @@
         <a class="btn ghost small" href="sms:+15034817866">💬 Text Me</a>
       </div>
     </div>
+    <span id="pay-off-early" style="display:block;scroll-margin-top:90px"></span>
+      <div class="calc" id="calc-extra" data-track="1" style="margin-top:2.5rem">
+        <h2>How much time could extra payments take off?</h2>
+        <p style="color:var(--muted);font-size:.95rem">Add a little extra each month — or one bigger payment each year — and see how much sooner your mortgage is paid off.</p>
+        <div class="fields">
+          <div><label for="e-loan">Loan amount ($)</label><input id="e-loan" type="number" inputmode="decimal" min="0" value="320000"></div>
+          <div><label for="e-rate">Interest rate (%)</label><input id="e-rate" type="number" inputmode="decimal" min="0" step="0.125" value="6.5"></div>
+          <div><span style="display:block;font-size:.9rem;font-weight:600;margin-bottom:.3rem" id="e-term-lbl">Length of loan</span>
+            <span class="term-btns" id="e-term-btns" role="group" aria-labelledby="e-term-lbl">
+              <button type="button" data-term="10" aria-pressed="false">10 yr</button>
+              <button type="button" data-term="15" aria-pressed="false">15 yr</button>
+              <button type="button" data-term="20" aria-pressed="false">20 yr</button>
+              <button type="button" data-term="30" aria-pressed="true" class="on">30 yr</button>
+            </span>
+          </div>
+          <div><div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.3rem"><label for="e-extra" style="margin:0">Extra payment ($)</label>
+              <span class="seg" id="e-freq-seg" role="group" aria-label="How often you pay extra">
+                <button type="button" data-freq="month" class="on" aria-pressed="true">Monthly</button>
+                <button type="button" data-freq="year" aria-pressed="false">Yearly</button>
+              </span></div>
+            <input id="e-extra" type="number" inputmode="decimal" min="0" step="50" value="200"></div>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="label">Time taken off your mortgage</div>
+          <div class="big" id="e-time">—</div>
+          <div class="row"><span>Paid off in</span><span id="e-payoff">—</span></div>
+          <div class="row"><span>Interest saved</span><span id="e-saved">$0</span></div>
+          <div class="row"><span>Normal monthly payment</span><span id="e-base">$0</span></div>
+          <div class="row"><span id="e-new-lbl">Monthly payment with extra</span><span id="e-new">$0</span></div>
+        </div>
+        <p class="disclaimer">Estimate for educational purposes only. Assumes a fixed-rate loan starting today, with extra payments made every month (or once a year, on each loan anniversary) and applied straight to principal. Ask your servicer to apply extra payments to principal, and confirm your loan has no prepayment penalty.</p>
+        <div class="btn-row" style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem">
+          <a class="btn solid small" href="get-a-quote.html">Talk through my options</a>
+          <a class="btn ghost small" href="mortgage-calculator.html">More calculators →</a>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -484,5 +528,7 @@
   else if(h.indexOf('my1003app.com')>-1)gtag('event','application_click',{link_page:pg});
 });})();</script>
 <script src="refi-calc.js?v=2" defer></script>
+<script src="extra-calc.js?v=1" defer></script>
+<script src="nav.js?v=1" defer></script>
 </body>
 </html>

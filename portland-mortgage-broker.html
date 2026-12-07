@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 <meta property="og:title" content="Portland &amp; Oregon Mortgage Broker — Stef Simmons">
 <meta property="og:description" content="Portland-rooted, independent mortgage broker serving the Portland metro and all of Oregon.">
 <meta property="og:type" content="website">
@@ -115,7 +115,15 @@
       <ul>
         <li><a href="/">Home</a></li>
         <li><a href="loan-options.html">Loan Options</a></li>
-        <li><a href="mortgage-calculator.html">Calculator</a></li>
+        <li class="has-sub">
+          <a href="mortgage-calculator.html">Calculators</a><button type="button" class="sub-toggle" aria-expanded="false" aria-controls="calc-menu" aria-label="Show calculators menu"><span aria-hidden="true">▾</span></button>
+          <ul class="sub" id="calc-menu">
+            <li><a href="mortgage-calculator.html">Monthly Payment</a></li>
+            <li><a href="mortgage-calculator.html?tab=afford">Affordability</a></li>
+            <li><a href="mortgage-calculator.html?tab=extra">Pay Off Early</a></li>
+            <li><a href="mortgage-calculator.html?tab=refi">Refinance</a></li>
+          </ul>
+        </li>
         <li><a href="faq.html">FAQ</a></li>
         <li class="nav-cta"><a class="btn solid small" href="sms:+15034817866">💬 Text Me</a></li>
       </ul>
@@ -300,5 +308,6 @@
   else if(h.indexOf('calendly.com')>-1)gtag('event','appointment_click',{link_page:pg});
   else if(h.indexOf('my1003app.com')>-1)gtag('event','application_click',{link_page:pg});
 });})();</script>
+<script src="nav.js?v=1" defer></script>
 </body>
 </html>

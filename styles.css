@@ -345,3 +345,24 @@ footer.site a:hover{color:var(--accent);text-decoration:underline}
 /* in-text links must be distinguishable by more than color (WCAG 1.4.1) */
 .compliance a,.form-note a,.areas-note a,.market .cities a,.disclaimer a{text-decoration:underline}
 main p a:not(.btn){text-decoration:underline}
+
+/* ---------- Calculators dropdown (main menu) ---------- */
+nav.main .has-sub{position:relative;display:flex;align-items:center;gap:.15rem}
+nav.main .sub-toggle{background:none;border:0;padding:.2rem .25rem;cursor:pointer;color:var(--ink-soft);font:inherit;font-size:.8rem;line-height:1}
+nav.main .sub-toggle:hover{color:var(--accent-text)}
+nav.main .sub{display:none;position:absolute;top:100%;left:-1rem;min-width:200px;margin:0;padding:.5rem 0;list-style:none;
+  background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);flex-direction:column;gap:0;z-index:60}
+nav.main .sub::before{content:"";position:absolute;left:0;right:0;top:-.9rem;height:.9rem} /* hover bridge */
+nav.main .has-sub{padding:.6rem 0;margin:-.6rem 0}
+nav.main .has-sub:hover .sub,nav.main .has-sub.open .sub{display:flex}
+nav.main .sub a{display:block;padding:.5rem 1rem;white-space:nowrap;text-align:left}
+nav.main .sub a:hover{background:var(--paper-warm)}
+@media (max-width:820px){
+  nav.main .has-sub{display:block;padding:.2rem 24px;margin:0}
+  nav.main .sub-toggle{display:none}
+  nav.main .sub,nav.main .has-sub:hover .sub{display:block;position:static;box-shadow:none;border:0;border-left:2px solid var(--line);border-radius:0;padding:0 0 .3rem .9rem;margin:0;min-width:0}
+  nav.main .sub::before{display:none}
+  nav.main .sub li{padding:0}
+  nav.main .sub a{padding:.45rem 0;font-size:.9rem;color:var(--muted)}
+  nav.main .sub a:hover{background:none}
+}
