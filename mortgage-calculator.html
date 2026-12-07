@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 <meta property="og:title" content="Mortgage Calculators — Stef Simmons">
 <meta property="og:description" content="Estimate your monthly payment, what you can afford, and what extra payments could save you.">
 <meta property="og:type" content="website">
@@ -74,7 +74,15 @@
       <ul>
         <li><a href="/">Home</a></li>
         <li><a href="loan-options.html">Loan Options</a></li>
-        <li><a href="mortgage-calculator.html">Calculator</a></li>
+        <li class="has-sub">
+          <a href="mortgage-calculator.html">Calculators</a><button type="button" class="sub-toggle" aria-expanded="false" aria-controls="calc-menu" aria-label="Show calculators menu"><span aria-hidden="true">▾</span></button>
+          <ul class="sub" id="calc-menu">
+            <li><a href="mortgage-calculator.html">Monthly Payment</a></li>
+            <li><a href="mortgage-calculator.html?tab=afford">Affordability</a></li>
+            <li><a href="mortgage-calculator.html?tab=extra">Pay Off Early</a></li>
+            <li><a href="mortgage-calculator.html?tab=refi">Refinance</a></li>
+          </ul>
+        </li>
         <li><a href="faq.html">FAQ</a></li>
         <li class="nav-cta"><a class="btn solid small" href="sms:+15034817866">💬 Text Me</a></li>
       </ul>
@@ -88,11 +96,12 @@
   <div class="wrap">
     <p class="eyebrow">Free Tools · No Sign-Up</p>
     <h1>Mortgage calculators</h1>
-    <p class="lead">Play with the numbers before you talk to anyone. Estimate a monthly payment, see how much home you could afford, or find out what a little extra each month could save you. When you're ready for real numbers, just text me.</p>
+    <p class="lead">Play with the numbers before you talk to anyone. Estimate a monthly payment, see how much home you could afford, find out how much time extra payments could take off your mortgage, or see what a refinance would do to your payment. When you're ready for real numbers, just text me.</p>
     <div class="calc-tabs" role="tablist">
       <button class="calc-tab on" data-tab="payment" role="tab" id="tab-payment" aria-controls="calc-payment" aria-selected="true" tabindex="0">Monthly Payment</button>
       <button class="calc-tab" data-tab="afford" role="tab" id="tab-afford" aria-controls="calc-afford" aria-selected="false" tabindex="-1">Affordability</button>
       <button class="calc-tab" data-tab="extra" role="tab" id="tab-extra" aria-controls="calc-extra" aria-selected="false" tabindex="-1">Extra Payment</button>
+      <button class="calc-tab" data-tab="refi" role="tab" id="tab-refi" aria-controls="refi-calc" aria-selected="false" tabindex="-1">Refinance</button>
     </div>
   </div>
 </section>
@@ -170,7 +179,7 @@
     </div>
 
     <!-- AFFORDABILITY -->
-    <div class="calc" id="calc-afford" hidden>
+    <div class="calc" id="calc-afford" role="tabpanel" aria-labelledby="tab-afford" hidden>
       <h2>How much home can you afford?</h2>
       <p style="color:var(--muted);font-size:.95rem">A rough estimate based on your income, debts, and down payment.</p>
       <div class="fields">
@@ -190,23 +199,67 @@
     </div>
 
     <!-- EXTRA PAYMENT -->
-    <div class="calc" id="calc-extra" hidden>
-      <h2>What could extra payments save you?</h2>
-      <p style="color:var(--muted);font-size:.95rem">See how paying a little more each month shortens your loan and cuts interest.</p>
+    <div class="calc" id="calc-extra" role="tabpanel" aria-labelledby="tab-extra" hidden>
+      <h2>How much time could extra payments take off?</h2>
+      <p style="color:var(--muted);font-size:.95rem">Add a little extra each month — or one bigger payment each year — and see how much sooner your mortgage is paid off.</p>
       <div class="fields">
-        <div><label for="e-loan">Loan amount ($)</label><input id="e-loan" type="number" value="320000"></div>
-        <div><label for="e-rate">Interest rate (%)</label><input id="e-rate" type="number" step="0.01" value="6.5"></div>
-        <div><label for="e-term">Loan term (years)</label><input id="e-term" type="number" value="30"></div>
-        <div><label for="e-extra">Extra per month ($)</label><input id="e-extra" type="number" value="200"></div>
+        <div><label for="e-loan">Loan amount ($)</label><input id="e-loan" type="number" inputmode="decimal" min="0" value="320000"></div>
+        <div><label for="e-rate">Interest rate (%)</label><input id="e-rate" type="number" inputmode="decimal" min="0" step="0.125" value="6.5"></div>
+        <div><span style="display:block;font-size:.9rem;font-weight:600;margin-bottom:.3rem" id="e-term-lbl">Length of loan</span>
+          <span class="term-btns" id="e-term-btns" role="group" aria-labelledby="e-term-lbl">
+            <button type="button" data-term="10" aria-pressed="false">10 yr</button>
+            <button type="button" data-term="15" aria-pressed="false">15 yr</button>
+            <button type="button" data-term="20" aria-pressed="false">20 yr</button>
+            <button type="button" data-term="30" aria-pressed="true" class="on">30 yr</button>
+          </span>
+        </div>
+        <div><div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.3rem"><label for="e-extra" style="margin:0">Extra payment ($)</label>
+            <span class="seg" id="e-freq-seg" role="group" aria-label="How often you pay extra">
+              <button type="button" data-freq="month" class="on" aria-pressed="true">Monthly</button>
+              <button type="button" data-freq="year" aria-pressed="false">Yearly</button>
+            </span></div>
+          <input id="e-extra" type="number" inputmode="decimal" min="0" step="50" value="200"></div>
       </div>
-      <div class="result">
-        <div class="label">Total interest saved</div>
-        <div class="big" id="e-saved">$0</div>
-        <div class="row"><span>Time cut off your loan</span><span id="e-time">0</span></div>
+      <div class="result" aria-live="polite">
+        <div class="label">Time taken off your mortgage</div>
+        <div class="big" id="e-time">—</div>
+        <div class="row"><span>Paid off in</span><span id="e-payoff">—</span></div>
+        <div class="row"><span>Interest saved</span><span id="e-saved">$0</span></div>
         <div class="row"><span>Normal monthly payment</span><span id="e-base">$0</span></div>
-        <div class="row"><span>New payment with extra</span><span id="e-new">$0</span></div>
+        <div class="row"><span id="e-new-lbl">Monthly payment with extra</span><span id="e-new">$0</span></div>
       </div>
-      <p class="disclaimer">Estimate for educational purposes only; assumes a fixed rate and consistent extra payments. Confirm there is no prepayment penalty on your loan.</p>
+      <p class="disclaimer">Estimate for educational purposes only. Assumes a fixed-rate loan starting today, with extra payments made every month (or once a year, on each loan anniversary) and applied straight to principal. Ask your servicer to apply extra payments to principal, and confirm your loan has no prepayment penalty.</p>
+    </div>
+
+    <!-- REFINANCE -->
+    <div class="calc" id="refi-calc" role="tabpanel" aria-labelledby="tab-refi" hidden>
+      <h2>See what a new payment could be</h2>
+      <p style="color:var(--muted);font-size:.95rem">Enter your current loan and a rate you'd like to compare. Your numbers stay on your device — nothing is sent anywhere.</p>
+      <div class="fields">
+        <div><label for="r-bal">Current loan balance ($)</label><input id="r-bal" type="number" inputmode="decimal" min="0" step="1000" value="300000"></div>
+        <div><label for="r-cur-rate">Current interest rate (%)</label><input id="r-cur-rate" type="number" inputmode="decimal" min="0" step="0.125" value="7.25"></div>
+        <div><label for="r-left">Years left on current loan</label><input id="r-left" type="number" inputmode="decimal" min="0" max="40" step="1" value="27"></div>
+        <div><label for="r-new-rate">New interest rate to compare (%)</label><input id="r-new-rate" type="number" inputmode="decimal" min="0" step="0.125" value="6.25"></div>
+        <div><span style="display:block;font-size:.9rem;font-weight:600;margin-bottom:.3rem" id="r-term-lbl">New loan term</span>
+          <span class="term-btns" id="r-term-btns" role="group" aria-labelledby="r-term-lbl">
+            <button type="button" data-term="15" aria-pressed="false">15 yr</button>
+            <button type="button" data-term="20" aria-pressed="false">20 yr</button>
+            <button type="button" data-term="30" aria-pressed="true" class="on">30 yr</button>
+          </span>
+        </div>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="label">Estimated new monthly payment</div>
+        <div class="big" id="r-new">$0</div>
+        <div class="row"><span>Current monthly payment</span><span id="r-cur">$0</span></div>
+        <div class="row"><span>Monthly change</span><span id="r-diff">—</span></div>
+        <div class="row"><span>Interest left to pay (now → new)</span><span id="r-int">—</span></div>
+      </div>
+      <p class="disclaimer">Example values shown — this is not a rate quote. Payments are principal &amp; interest only (taxes, insurance, and mortgage insurance aren't included) and assume a fixed rate. Refinancing has closing costs, which aren't included here. Restarting a longer term can lower your payment but raise the total interest you pay. Actual rates and terms depend on a full review of your credit, income, and property; this is not a loan approval or commitment to lend.</p>
+      <div class="btn-row" style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem">
+        <a class="btn solid small" href="get-a-quote.html">Get my real rate</a>
+        <a class="btn ghost small" href="sms:+15034817866">💬 Text Me</a>
+      </div>
     </div>
 
     <div class="calc-cta">
@@ -404,45 +457,13 @@
     document.getElementById('a-price').textContent=usd(price);
   }
 
-  function calcExtra(){
-    var loan=num('e-loan'), rate=num('e-rate'), term=num('e-term'), extra=num('e-extra');
-    var r=rate/100/12, n=Math.round(term*12);
-    var base=pmt(loan,rate,term);
-    document.getElementById('e-base').textContent=usd(base);
-    document.getElementById('e-new').textContent=usd(base+extra);
-    var baseInterest=base*n-loan;
-    // simulate with extra
-    var bal=loan, months=0, interestPaid=0, pay=base+extra, guard=0;
-    if(r===0){ months=Math.ceil(loan/pay); interestPaid=0; }
-    else{
-      while(bal>0 && guard<1000){
-        var interest=bal*r;
-        var principal=pay-interest;
-        if(principal<=0){ months=Infinity; break; }
-        bal-=principal; interestPaid+=interest; months++; guard++;
-        if(bal<0){ interestPaid+=bal*0; }
-      }
-    }
-    var saved=baseInterest-interestPaid;
-    var monthsSaved=n-months;
-    document.getElementById('e-saved').textContent=usd(saved>0?saved:0);
-    if(isFinite(monthsSaved) && monthsSaved>0){
-      var yrs=Math.floor(monthsSaved/12), mos=monthsSaved%12;
-      document.getElementById('e-time').textContent=(yrs?yrs+' yr ':'')+(mos?mos+' mo':'')||'—';
-    } else { document.getElementById('e-time').textContent='—'; }
-  }
-
-  document.querySelectorAll('#calc-afford input').forEach(function(i){ i.addEventListener('input', calcAfford); });
-  document.querySelectorAll('#calc-extra input').forEach(function(i){ i.addEventListener('input', calcExtra); });
 
   // tabs — accessible: aria-selected, roving tabindex, arrow keys
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.calc-tab'));
   function selectTab(t){
     tabs.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false');x.tabIndex=-1;});
     t.classList.add('on'); t.setAttribute('aria-selected','true'); t.tabIndex=0;
-    document.getElementById('calc-payment').hidden = t.dataset.tab!=='payment';
-    document.getElementById('calc-afford').hidden  = t.dataset.tab!=='afford';
-    document.getElementById('calc-extra').hidden   = t.dataset.tab!=='extra';
+    tabs.forEach(function(x){ document.getElementById(x.getAttribute('aria-controls')).hidden = x!==t; });
   }
   tabs.forEach(function(t,i){
     t.addEventListener('click', function(){ selectTab(t); });
@@ -455,18 +476,20 @@
   });
 
   configureDownSlider();
-  calcPayment(); calcAfford(); calcExtra();
+  calcPayment(); calcAfford();
+  // deep link: mortgage-calculator.html#refinance (or ?tab=refi) opens the Refinance tab
+  if(location.hash==='#refinance') selectTab(document.getElementById('tab-refi'));
 
   // initial pressed state for toggle buttons (assistive tech)
   document.querySelectorAll('#p-down-seg button, #p-term-btns button').forEach(function(b){
     b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false');
   });
 
-  // deep links: ?tab=afford|extra opens that tab; ?loan=va applies VA assumptions
+  // deep links: ?tab=afford|extra|refi opens that tab; ?loan=va applies VA assumptions
   try {
     var q = new URLSearchParams(location.search);
     var tb = q.get('tab');
-    if (tb === 'afford' || tb === 'extra') {
+    if (tb === 'afford' || tb === 'extra' || tb === 'refi') {
       var el = document.querySelector('.calc-tab[data-tab="' + tb + '"]');
       if (el) selectTab(el);
     }
@@ -500,5 +523,8 @@
   else if(h.indexOf('calendly.com')>-1)gtag('event','appointment_click',{link_page:pg});
   else if(h.indexOf('my1003app.com')>-1)gtag('event','application_click',{link_page:pg});
 });})();</script>
+<script src="refi-calc.js?v=2" defer></script>
+<script src="extra-calc.js?v=1" defer></script>
+<script src="nav.js?v=1" defer></script>
 </body>
 </html>
