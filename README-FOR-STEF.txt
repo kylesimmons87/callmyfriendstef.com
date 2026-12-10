@@ -61,7 +61,7 @@ THINGS ALREADY WIRED UP FROM YOUR ANSWERS
   • Email:   simmons@barrettfinancial.com
   • Office:  6 N Everett Street, Kennewick, WA 99336
   • Apply:   your my1003app.com application link (all "Apply" buttons)
-  • Book:    calendly.com/steftalks (all "Book a Call" buttons)
+  • Book:    book-a-call.html (Cal.com: cal.com/stefsimmons)
   • Tagline: "Your mortgage BFF."
   • Bio:     your paragraph, used on the About section
   • NMLS:    #1607894 (you) and #181106 (Barrett) in the footer
@@ -83,10 +83,12 @@ All submissions are also stored in the Netlify dashboard as a backup.
 (This only works once the site is LIVE on Netlify -- not from the
 local preview file.)
 
-BOOKING A CALL: the "Book a Call" buttons go to Calendly
-(calendly.com/steftalks). Calendly emails you directly -- just make
-sure the email on your Calendly account is the one you want alerts at,
-and connect your Google Calendar so booked calls show up automatically.
+BOOKING A CALL: the "Book a Call" buttons go to book-a-call.html,
+which shows Stef's Cal.com calendar (cal.com/stefsimmons) right on the
+page. Cal.com emails you directly -- make sure the email on your
+Cal.com account is the one you want alerts at, and keep all your
+calendars connected (Settings -> Calendars, "Check for conflicts" on)
+so only truly free times are offered.
 
 --------------------------------------------------------
 GET A QUOTE PAGE  (get-a-quote.html)

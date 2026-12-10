@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <style>
   .legal{max-width:760px;margin:0 auto;padding:3.5rem 24px}
   .legal h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:.3rem}
@@ -60,6 +60,7 @@
             <li><a href="mortgage-calculator.html?tab=refi">Refinance</a></li>
           </ul>
         </li>
+        <li><a href="book-a-call.html">Book a Call</a></li>
         <li><a href="faq.html">FAQ</a></li>
       </ul>
     </nav>
@@ -81,6 +82,7 @@
     <li>From employers and others to verify information you have given to us. Examples of information provided by employers and others include verifications of employment, income or deposits.</li>
     <li>We use cookies and similar tracking technologies to improve user experience, analyze website traffic, and measure advertising performance. This includes the use of tools such as Google Analytics and Google Ads, which may collect information such as your IP address, browser type, device information, pages visited, and interactions with our website.</li>
     <li>We also collect and store advertising identifiers, including Google Click Identifiers (GCLID) and campaign parameters (such as UTM values), to help us understand how users arrive at our website and to measure the effectiveness of our advertising campaigns. In addition, we may use advertising tools and features to measure ad performance, analyze user behavior, and deliver interest-based advertising. These technologies may make certain information, such as online identifiers and browsing activity, available to third-party platforms, such as Google and Meta, for advertising and analytics purposes. We do not collect sensitive financial information through these tracking technologies; such information is only collected directly from you through secure forms where applicable.</li>
+    <li>If you book an appointment through our website, your name, email, phone number, and any notes you add are processed by our scheduling provider, Cal.com, to schedule and manage the appointment.</li>
     <li>California residents may have rights under the California Consumer Privacy Act, as amended by the California Privacy Rights Act, including the right to request access to or deletion of personal information, and the right to opt out of the sharing of personal information for cross-context behavioral advertising, subject to applicable exceptions. To make a request, contact us at <a href="mailto:marketing@barrettfinancial.com">marketing@barrettfinancial.com</a>.</li>
     <li>We may make limited information available to advertising and analytics partners such as Google and Meta, for advertising and analytics purposes. Opt-out controls are available through third-party tools, including <a href="https://adssettings.google.com" target="_blank" rel="noopener">https://adssettings.google.com</a> and <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener">https://www.aboutads.info/choices</a>.</li>
   </ul>
@@ -111,7 +113,7 @@
   if(h.indexOf('tel:')===0)gtag('event','contact_click',{channel:'phone',link_page:pg});
   else if(h.indexOf('sms:')===0)gtag('event','contact_click',{channel:'text',link_page:pg});
   else if(h.indexOf('mailto:')===0)gtag('event','contact_click',{channel:'email',link_page:pg});
-  else if(h.indexOf('calendly.com')>-1)gtag('event','appointment_click',{link_page:pg});
+  else if(h.indexOf('book-a-call')>-1||h.indexOf('cal.com/')>-1)gtag('event','appointment_click',{link_page:pg});
   else if(h.indexOf('my1003app.com')>-1)gtag('event','application_click',{link_page:pg});
   else if(h.indexOf('g.page/r/')>-1)gtag('event','review_click',{link_page:pg});
 });})();</script>
