@@ -11,14 +11,14 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Legal Disclaimer | Simmons Mortgage</title>
+<title>Legal Disclaimer | Simmons Mortgage Broker</title>
 <meta name="description" content="Legal disclaimer for Simmons | Mortgage Broker, backed by Barrett Financial Group, LLC.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <style>
   .legal{max-width:760px;margin:0 auto;padding:3.5rem 24px}
   .legal h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:.3rem}
@@ -92,7 +92,7 @@
   <div class="wrap">
     <div class="compliance" style="border-top:none;padding-top:0">
       <p><strong>Stef Simmons</strong> · NMLS #1607894 &nbsp;|&nbsp; <strong>Barrett Financial Group, LLC</strong> · NMLS #181106 (<a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/1607894" target="_blank" rel="noopener">NMLS Consumer Access</a>)</p>
-      <p>Licensed in OR, WA, ID, AZ, TX &amp; WY. Equal Housing Opportunity. © 2026 Simmons Mortgage. &nbsp;·&nbsp; <a href="privacy.html">Privacy Policy</a></p>
+      <p>Licensed in OR, WA, ID, AZ, TX &amp; WY. Equal Housing Opportunity. © 2026 Simmons | Mortgage Broker &nbsp;·&nbsp; <a href="privacy.html">Privacy Policy</a></p>
     </div>
   </div>
 </footer>
@@ -106,6 +106,7 @@
   else if(h.indexOf('mailto:')===0)gtag('event','contact_click',{channel:'email',link_page:pg});
   else if(h.indexOf('calendly.com')>-1)gtag('event','appointment_click',{link_page:pg});
   else if(h.indexOf('my1003app.com')>-1)gtag('event','application_click',{link_page:pg});
+  else if(h.indexOf('g.page/r/')>-1)gtag('event','review_click',{link_page:pg});
 });})();</script>
 <script src="nav.js?v=1" defer></script>
 </body>

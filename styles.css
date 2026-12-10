@@ -366,3 +366,4 @@ nav.main .sub a:hover{background:var(--paper-warm)}
   nav.main .sub a{padding:.45rem 0;font-size:.9rem;color:var(--muted)}
   nav.main .sub a:hover{background:none}
 }
+.reviews-band .review-ask{color:#b9b7b2;font-size:.85rem;margin:.9rem 0 0}

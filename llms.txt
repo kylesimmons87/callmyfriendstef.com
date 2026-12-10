@@ -1,4 +1,4 @@
-# Simmons Mortgage — Stef Simmons, Mortgage Broker
+# Simmons | Mortgage Broker — Stef Simmons, Mortgage Broker
 
 > Stef Simmons is an independent mortgage broker ("Your mortgage BFF") backed by
 > Barrett Financial Group, LLC. She provides honest, personal home-financing
@@ -45,7 +45,8 @@
 ## Pages
 - Home: https://www.callmyfriendstef.com/
 - Get a rate quote / beat my loan estimate: https://www.callmyfriendstef.com/get-a-quote.html
-- Mortgage calculators (payment, affordability, extra payment): https://www.callmyfriendstef.com/mortgage-calculator.html
+- Mortgage calculators (monthly payment, affordability, refinance payment, early payoff with monthly or yearly extra payments): https://www.callmyfriendstef.com/mortgage-calculator.html
+- Refinance payment calculator: https://www.callmyfriendstef.com/refinance.html
 - About Stef Simmons: https://www.callmyfriendstef.com/about.html
 - Loan options hub: https://www.callmyfriendstef.com/loan-options.html
 - Conventional loans: https://www.callmyfriendstef.com/conventional-loans.html

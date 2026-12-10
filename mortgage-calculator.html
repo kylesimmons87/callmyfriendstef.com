@@ -11,17 +11,17 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mortgage Calculators | Stef Simmons, Mortgage Broker</title>
-<meta name="description" content="Free mortgage calculators: estimate your monthly payment, see how much home you can afford, and what extra payments could save you. Stef Simmons, NMLS #1607894.">
+<title>Mortgage, Refinance &amp; Payoff Calculators | Stef Simmons</title>
+<meta name="description" content="Free mortgage calculators: monthly payment, affordability, refinance payment, and early payoff — see how much time extra payments take off your loan.">
 <meta name="theme-color" content="#111111">
 <link rel="canonical" href="https://www.callmyfriendstef.com/mortgage-calculator.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
-<meta property="og:title" content="Mortgage Calculators — Stef Simmons">
-<meta property="og:description" content="Estimate your monthly payment, what you can afford, and what extra payments could save you.">
+<link rel="stylesheet" href="styles.css?v=4">
+<meta property="og:title" content="Mortgage, Refinance &amp; Payoff Calculators — Stef Simmons">
+<meta property="og:description" content="Estimate your monthly payment, what you can afford, a new refinance payment, and how much time extra payments take off your mortgage.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://www.callmyfriendstef.com/mortgage-calculator.html">
@@ -37,6 +37,8 @@
   "url": "https://www.callmyfriendstef.com/mortgage-calculator.html",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
+  "description": "Free mortgage payment, affordability, refinance payment, and early payoff (extra payment) calculators.",
+  "featureList": ["Monthly mortgage payment calculator", "Home affordability calculator", "Refinance payment calculator", "Mortgage payoff calculator with monthly or yearly extra payments"],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "provider": { "@id": "https://www.callmyfriendstef.com/#business" }
 }
@@ -47,7 +49,7 @@
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.callmyfriendstef.com/" },
-    { "@type": "ListItem", "position": 2, "name": "Mortgage Calculator", "item": "https://www.callmyfriendstef.com/mortgage-calculator.html" }
+    { "@type": "ListItem", "position": 2, "name": "Mortgage Calculators", "item": "https://www.callmyfriendstef.com/mortgage-calculator.html" }
   ]
 }
 </script>
@@ -326,7 +328,7 @@
     <div class="compliance">
       <p><strong>Stef Simmons</strong> · NMLS #1607894 &nbsp;|&nbsp; <strong>Barrett Financial Group, LLC</strong> · NMLS #181106 (<a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/1607894" target="_blank" rel="noopener">NMLS Consumer Access</a>)</p>
       <p>Licensed to originate loans in: Oregon, Washington, Idaho, Arizona, Texas &amp; Wyoming. This is not a commitment to lend. All loans are subject to credit approval, income verification, and property appraisal. Rates, terms, and programs are subject to change without notice. See our <a href="legal.html">Legal Disclaimer</a> and <a href="privacy.html">Privacy Policy</a>.</p>
-      <p>© 2026 Simmons Mortgage. All rights reserved.</p>
+      <p>© 2026 Simmons | Mortgage Broker. All rights reserved.</p>
     </div>
   </div>
 </footer>
@@ -522,6 +524,7 @@
   else if(h.indexOf('mailto:')===0)gtag('event','contact_click',{channel:'email',link_page:pg});
   else if(h.indexOf('calendly.com')>-1)gtag('event','appointment_click',{link_page:pg});
   else if(h.indexOf('my1003app.com')>-1)gtag('event','application_click',{link_page:pg});
+  else if(h.indexOf('g.page/r/')>-1)gtag('event','review_click',{link_page:pg});
 });})();</script>
 <script src="refi-calc.js?v=2" defer></script>
 <script src="extra-calc.js?v=1" defer></script>
