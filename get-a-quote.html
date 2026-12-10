@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <meta property="og:title" content="Get a Mortgage Rate Quote — Stef Simmons">
 <meta property="og:description" content="Request a personalized rate quote or upload your current Loan Estimate and let Stef try to beat it.">
 <meta property="og:type" content="website">
@@ -288,6 +288,7 @@
   else if(h.indexOf('mailto:')===0)gtag('event','contact_click',{channel:'email',link_page:pg});
   else if(h.indexOf('calendly.com')>-1)gtag('event','appointment_click',{link_page:pg});
   else if(h.indexOf('my1003app.com')>-1)gtag('event','application_click',{link_page:pg});
+  else if(h.indexOf('g.page/r/')>-1)gtag('event','review_click',{link_page:pg});
 });})();</script>
 <script src="nav.js?v=1" defer></script>
 </body>

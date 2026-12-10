@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <meta property="og:title" content="Mortgage Broker in Kennewick &amp; the Tri-Cities, WA — Stef Simmons">
 <meta property="og:description" content="Your local Tri-Cities mortgage broker. Honest guidance, great rates, genuine care.">
 <meta property="og:type" content="website">
@@ -222,7 +222,11 @@
       <span class="count">rating on <span class="g"><span class="b">G</span><span class="r">o</span><span class="y">o</span><span class="b">g</span><span class="g2">l</span><span class="r">e</span></span></span>
     </div>
     <p class="sub">Trusted by homebuyers across the Tri-Cities, Washington, Oregon &amp; Texas.</p>
-    <a class="btn ghost" href="https://share.google/Y4oNrgU4oRUZ4gIWF" target="_blank" rel="noopener">Read Google Reviews →</a>
+    <div class="btn-row" style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap">
+      <a class="btn ghost" href="https://share.google/Y4oNrgU4oRUZ4gIWF" target="_blank" rel="noopener">Read Google Reviews →</a>
+      <a class="btn solid" href="https://g.page/r/CbOABxWsfx5jEBM/review" target="_blank" rel="noopener">★ Leave a Review</a>
+    </div>
+    <p class="review-ask">Worked with Stef? A quick review helps other homebuyers find Stef.</p>
   </div>
 </section>
 
@@ -315,6 +319,7 @@
   else if(h.indexOf('mailto:')===0)gtag('event','contact_click',{channel:'email',link_page:pg});
   else if(h.indexOf('calendly.com')>-1)gtag('event','appointment_click',{link_page:pg});
   else if(h.indexOf('my1003app.com')>-1)gtag('event','application_click',{link_page:pg});
+  else if(h.indexOf('g.page/r/')>-1)gtag('event','review_click',{link_page:pg});
 });})();</script>
 <script src="nav.js?v=1" defer></script>
 </body>
