@@ -15,6 +15,13 @@ Every profile must use EXACTLY:
   https://www.callmyfriendstef.com
   NMLS #1607894 · Barrett Financial Group, LLC NMLS #181106
 
+If a site won't accept the "|" character, use exactly:
+  Simmons Mortgage Broker
+(Same words, same order — Google ignores the punctuation.)
+Never use other variants: no "Simmons Mortgage", "Simmons -
+Mortgage Broker", "Stef Simmons Mortgage", or extra keywords
+like "Best Kennewick Mortgage Broker".
+
 --------------------------------------------------------
 TIER 1 — DO THESE FIRST (biggest impact, free)
 --------------------------------------------------------
