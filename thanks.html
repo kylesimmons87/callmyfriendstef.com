@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <style>
   .thanks{max-width:640px;margin:0 auto;padding:6rem 24px;text-align:center}
   .thanks .mark{font-size:3rem;color:var(--accent);line-height:1;margin-bottom:1rem}
@@ -44,7 +44,7 @@
   <h1>Thanks — message sent!</h1>
   <p>I'll be in touch soon. Can't wait? Grab a time on my calendar or start your application right now.</p>
   <div class="btn-row">
-    <a class="btn solid" href="https://calendly.com/steftalks" target="_blank" rel="noopener">Book a Call</a>
+    <a class="btn solid" href="book-a-call.html">Book a Call</a>
     <a class="btn ghost" href="https://181106.my1003app.com/1607894/register" target="_blank" rel="noopener">Apply Now</a>
   </div>
   <p style="margin-top:2rem"><a href="/">← Back to home</a></p>
@@ -74,7 +74,7 @@
   if(h.indexOf('tel:')===0)gtag('event','contact_click',{channel:'phone',link_page:pg});
   else if(h.indexOf('sms:')===0)gtag('event','contact_click',{channel:'text',link_page:pg});
   else if(h.indexOf('mailto:')===0)gtag('event','contact_click',{channel:'email',link_page:pg});
-  else if(h.indexOf('calendly.com')>-1)gtag('event','appointment_click',{link_page:pg});
+  else if(h.indexOf('book-a-call')>-1||h.indexOf('cal.com/')>-1)gtag('event','appointment_click',{link_page:pg});
   else if(h.indexOf('my1003app.com')>-1)gtag('event','application_click',{link_page:pg});
   else if(h.indexOf('g.page/r/')>-1)gtag('event','review_click',{link_page:pg});
 });})();</script>

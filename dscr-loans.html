@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <meta property="og:title" content="DSCR Loans | Stef Simmons, Mortgage Broker">
 <meta property="og:description" content="DSCR loans for real estate investors — qualify on a property's rental income instead of personal income. Independent broker Stef Simmons, NMLS #1607894.">
 <meta property="og:type" content="website">
@@ -96,6 +96,7 @@
             <li><a href="mortgage-calculator.html?tab=refi">Refinance</a></li>
           </ul>
         </li>
+        <li><a href="book-a-call.html">Book a Call</a></li>
         <li><a href="faq.html">FAQ</a></li>
         <li class="nav-cta"><a class="btn solid small" href="sms:+15034817866">💬 Text Me</a></li>
       </ul>
@@ -176,7 +177,7 @@
     <div class="btn-row" style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem">
       <a class="btn solid" href="get-a-quote.html">Get a Rate Quote</a>
       <a class="btn ghost" href="sms:+15034817866">💬 Text Me</a>
-      <a class="btn ghost" href="https://calendly.com/steftalks" target="_blank" rel="noopener">Book a Call</a>
+      <a class="btn ghost" href="book-a-call.html">Book a Call</a>
     </div>
   </div>
 </section>
@@ -224,7 +225,7 @@
           <li><a href="get-a-quote.html">Get a Rate Quote</a></li>
           <li><a href="sms:+15034817866">Text Me</a></li>
           <li><a href="https://181106.my1003app.com/1607894/register" target="_blank" rel="noopener">Apply Online</a></li>
-          <li><a href="https://calendly.com/steftalks" target="_blank" rel="noopener">Book a Call</a></li>
+          <li><a href="book-a-call.html">Book a Call</a></li>
         </ul>
       </div>
     </div>
@@ -246,7 +247,7 @@
   if(h.indexOf('tel:')===0)gtag('event','contact_click',{channel:'phone',link_page:pg});
   else if(h.indexOf('sms:')===0)gtag('event','contact_click',{channel:'text',link_page:pg});
   else if(h.indexOf('mailto:')===0)gtag('event','contact_click',{channel:'email',link_page:pg});
-  else if(h.indexOf('calendly.com')>-1)gtag('event','appointment_click',{link_page:pg});
+  else if(h.indexOf('book-a-call')>-1||h.indexOf('cal.com/')>-1)gtag('event','appointment_click',{link_page:pg});
   else if(h.indexOf('my1003app.com')>-1)gtag('event','application_click',{link_page:pg});
   else if(h.indexOf('g.page/r/')>-1)gtag('event','review_click',{link_page:pg});
 });})();</script>

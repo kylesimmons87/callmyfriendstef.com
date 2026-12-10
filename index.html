@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 
 <!-- Open Graph -->
 <meta property="og:title" content="Stef Simmons — Mortgage Broker in Kennewick, WA · Licensed in 6 States">
@@ -149,6 +149,7 @@
             <li><a href="mortgage-calculator.html?tab=refi">Refinance</a></li>
           </ul>
         </li>
+        <li><a href="book-a-call.html">Book a Call</a></li>
         <li><a href="faq.html">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
         <li class="nav-cta">
@@ -174,7 +175,7 @@
       <div class="btn-row">
         <a class="btn solid" href="get-a-quote.html">Get a Rate Quote</a>
         <a class="btn ghost" href="sms:+15034817866">💬 Text Me</a>
-        <a class="btn ghost" href="https://calendly.com/steftalks" target="_blank" rel="noopener">Book a Call</a>
+        <a class="btn ghost" href="book-a-call.html">Book a Call</a>
       </div>
       <div class="hero-badges">
         <span>★ 5.0 rating on Google</span>
@@ -354,7 +355,7 @@
     </div>
     <div class="btn-row" style="display:flex;gap:.8rem;margin-top:2rem;flex-wrap:wrap">
       <a class="btn solid" href="https://181106.my1003app.com/1607894/register" target="_blank" rel="noopener">Apply Now</a>
-      <a class="btn ghost" href="https://calendly.com/steftalks" target="_blank" rel="noopener">Book a Call</a>
+      <a class="btn ghost" href="book-a-call.html">Book a Call</a>
     </div>
   </div>
 </section>
@@ -408,7 +409,7 @@
       <div class="contact-ctas">
         <a class="btn solid small" href="sms:+15034817866">💬 Text Me</a>
         <a class="btn ghost small" href="https://181106.my1003app.com/1607894/register" target="_blank" rel="noopener">Apply Online</a>
-        <a class="btn ghost small" href="https://calendly.com/steftalks" target="_blank" rel="noopener">Schedule a Call</a>
+        <a class="btn ghost small" href="book-a-call.html">Schedule a Call</a>
       </div>
     </div>
 
@@ -488,7 +489,7 @@
         <ul>
           <li><a href="get-a-quote.html">Get a Rate Quote</a></li>
           <li><a href="https://181106.my1003app.com/1607894/register" target="_blank" rel="noopener">Apply Online</a></li>
-          <li><a href="https://calendly.com/steftalks" target="_blank" rel="noopener">Book a Call</a></li>
+          <li><a href="book-a-call.html">Book a Call</a></li>
           <li><a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/1607894" target="_blank" rel="noopener">Verify My License</a></li>
         </ul>
       </div>
@@ -527,7 +528,7 @@
   if(h.indexOf('tel:')===0)gtag('event','contact_click',{channel:'phone',link_page:pg});
   else if(h.indexOf('sms:')===0)gtag('event','contact_click',{channel:'text',link_page:pg});
   else if(h.indexOf('mailto:')===0)gtag('event','contact_click',{channel:'email',link_page:pg});
-  else if(h.indexOf('calendly.com')>-1)gtag('event','appointment_click',{link_page:pg});
+  else if(h.indexOf('book-a-call')>-1||h.indexOf('cal.com/')>-1)gtag('event','appointment_click',{link_page:pg});
   else if(h.indexOf('my1003app.com')>-1)gtag('event','application_click',{link_page:pg});
   else if(h.indexOf('g.page/r/')>-1)gtag('event','review_click',{link_page:pg});
 });})();</script>
